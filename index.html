@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>만화 서재</title>
+<style>html{background:#073530;color:#f3fff3;font-family:system-ui,sans-serif}body{margin:0;display:grid;place-items:center;min-height:100svh}main{padding:24px;text-align:center;word-break:keep-all}h1{color:#ffdc8a;font-size:28px}p{line-height:1.65}a{color:#ffdc8a}</style>
+<main><h1>만화 서재</h1><p role="status">보호된 만화를 여는 중이에요.</p><noscript>브라우저에서 자바스크립트를 켜 주세요.</noscript></main>
+<script>
+(async()=>{
+ const frag=location.hash.slice(1)
+ if(!/^[A-Za-z0-9_-]{60,200}$/.test(frag))throw Error()
+ const target=atob(frag.replace(/-/g,'+').replace(/_/g,'/'))
+ const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(target))
+ if(Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('')!=='7d4a404baca6afb5020f39c12a492518b85acab1a5af6e17d0a5c842620c274d')throw Error()
+ const a=document.createElement('a')
+ a.href=target;a.textContent='만화 열기';a.rel='noreferrer'
+ document.querySelector('main').appendChild(a)
+ location.replace(target)
+})().catch(()=>document.querySelector('p').textContent='받은 링크 전체를 주소창에 붙여 넣어 주세요.')
+</script></html>
